@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlainRead – Private plain-language reader</title>
+  <meta name="description" content="Rewrite hard text in plain language. Runs on-device in Chrome when it can, in the cloud when it must. Built with Firebase AI Logic hybrid inference." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>PlainRead</h1>
+      <p class="tag">Hard text in, plain language out. Private by default.</p>
+    </div>
+    <div id="status" class="status" aria-live="polite">
+      <span id="net" class="pill">online</span>
+      <span id="engine" class="pill muted">engine: not used yet</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="input">Paste a contract, medical letter, legal notice or any dense text</label>
+      <textarea id="input" rows="10" placeholder="Paste text here…"></textarea>
+      <div class="row">
+        <label>Reading level
+          <select id="level">
+            <option value="grade 5">Easy (grade 5)</option>
+            <option value="grade 8" selected>Plain (grade 8)</option>
+            <option value="grade 10">Standard (grade 10)</option>
+          </select>
+        </label>
+        <label>Output
+          <select id="format">
+            <option value="summary">Short summary</option>
+            <option value="rewrite">Full plain rewrite</option>
+            <option value="actions">What do I need to do?</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="private" /> Keep on-device only</label>
+      </div>
+      <div class="row">
+        <button id="go" class="primary">Make it plain</button>
+        <button id="enable" type="button" title="Downloads Chrome's on-device model (one time)">Enable on-device AI</button>
+        <button id="sample" type="button">Try sample</button>
+        <span id="meter" class="muted"></span>
+      </div>
+      <progress id="dl" max="1" value="0" hidden></progress>
+    </section>
+
+    <section class="card" id="out-card" hidden>
+      <div class="out-head">
+        <h2>Result</h2>
+        <button id="speak" type="button">Read aloud</button>
+      </div>
+      <div id="output" class="output" tabindex="0"></div>
+      <p id="note" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Recent results</h2>
+      <ul id="history" class="history"><li class="muted">Nothing yet.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>On-device uses Chrome's built-in Gemini Nano via Firebase AI Logic. Longer text routes to the cloud automatically. Text is only sent to the cloud when the on-device model can't handle it, and never when "Keep on-device only" is checked.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
